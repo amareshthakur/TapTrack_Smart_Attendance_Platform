@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Attendance API Response - Postman</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #1e1e1e; color: #d4d4d4; }
+
+  .pm-header {
+    background: #2c2c2c; padding: 8px 16px; display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid #444;
+  }
+  .pm-logo { color: #ff6c37; font-weight: bold; font-size: 16px; }
+  .pm-tab {
+    background: #1e1e1e; color: #aaa; padding: 6px 14px; border-radius: 6px 6px 0 0;
+    font-size: 12px; border: 1px solid #444; border-bottom: none;
+  }
+  .pm-tab.active { color: #fff; border-bottom: 2px solid #ff6c37; }
+
+  .request-bar {
+    background: #2c2c2c; padding: 10px 16px; display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid #444;
+  }
+  .method-badge {
+    background: #fca130; color: #1e1e1e; font-weight: bold; font-size: 12px;
+    padding: 4px 10px; border-radius: 4px;
+  }
+  .url-input {
+    flex: 1; background: #1e1e1e; border: 1px solid #555; color: #d4d4d4;
+    padding: 6px 12px; border-radius: 4px; font-size: 13px; font-family: 'Consolas', monospace;
+  }
+  .send-btn {
+    background: #ff6c37; color: #fff; border: none; padding: 6px 20px;
+    border-radius: 4px; font-weight: bold; font-size: 13px; cursor: pointer;
+  }
+
+  .tabs-bar {
+    background: #2c2c2c; padding: 0 16px; display: flex; gap: 0;
+    border-bottom: 1px solid #444;
+  }
+  .tab-item {
+    padding: 8px 16px; font-size: 12px; color: #aaa; cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+  .tab-item.active { color: #fff; border-bottom: 2px solid #ff6c37; }
+
+  .section-label {
+    background: #252525; padding: 6px 16px; font-size: 11px; color: #888;
+    border-bottom: 1px solid #333; display: flex; justify-content: space-between;
+  }
+  .section-label .status { color: #49cc90; font-weight: bold; }
+  .section-label .time { color: #aaa; }
+
+  .req-body-header {
+    background: #252525; padding: 8px 16px; font-size: 12px; color: #aaa;
+    border-bottom: 1px solid #333; border-top: 1px solid #333;
+  }
+  .req-body-header span { color: #ff6c37; font-weight: bold; }
+
+  .headers-section {
+    background: #252525; padding: 8px 16px; font-size: 12px; border-bottom: 1px solid #333;
+  }
+  .header-row {
+    display: flex; gap: 8px; padding: 3px 0; font-family: 'Consolas', monospace; font-size: 12px;
+  }
+  .header-key { color: #9cdcfe; min-width: 160px; }
+  .header-val { color: #ce9178; }
+
+  pre {
+    background: #1e1e1e; padding: 12px 16px; font-size: 13px; line-height: 1.6;
+    font-family: 'Consolas', 'Courier New', monospace; overflow-x: auto;
+  }
+  .json-key { color: #9cdcfe; }
+  .json-string { color: #ce9178; }
+  .json-bool { color: #569cd6; }
+  .json-brace { color: #ffd700; }
+  .comment { color: #6a9955; }
+
+  .status-bar {
+    background: #2c2c2c; padding: 4px 16px; font-size: 11px; color: #888;
+    border-top: 1px solid #444; display: flex; justify-content: space-between;
+  }
+
+  .divider {
+    border: none; border-top: 2px solid #ff6c37; margin: 30px 0 0 0;
+  }
+  .scenario-title {
+    background: #2c2c2c; padding: 10px 16px; font-size: 14px; font-weight: bold; color: #ff6c37;
+    border-bottom: 1px solid #444;
+  }
+</style>
+</head>
+<body>
+
+<div class="pm-header">
+  <span class="pm-logo">⚡ Postman</span>
+  <div class="pm-tab">POST Login API</div>
+  <div class="pm-tab active">POST Attendance (ESP32)</div>
+</div>
+
+<div class="request-bar">
+  <span class="method-badge">POST</span>
+  <input class="url-input" value="https://attendance-backend-production-cf00.up.railway.app/api/attendance" readonly>
+  <button class="send-btn">Send</button>
+</div>
+
+<div class="tabs-bar">
+  <div class="tab-item">Params</div>
+  <div class="tab-item active">Headers</div>
+  <div class="tab-item">Body</div>
+</div>
+
+<div class="headers-section">
+  <div class="header-row">
+    <span class="header-key">Content-Type</span>
+    <span class="header-val">application/json</span>
+  </div>
+  <div class="header-row">
+    <span class="header-key">X-Device-API-Key</span>
+    <span class="header-val">2da6e00c1202c0a2e6befc95d1c268...b04d</span>
+  </div>
+</div>
+
+<div class="tabs-bar">
+  <div class="tab-item">Params</div>
+  <div class="tab-item">Headers</div>
+  <div class="tab-item active">Body</div>
+</div>
+
+<div class="req-body-header">
+  <span>● raw</span> &nbsp; JSON &nbsp;&nbsp;&nbsp; Request Body:
+</div>
+
+<pre><span class="json-brace">{</span>
+  <span class="json-key">"uid"</span>: <span class="json-string">"04A3B2C1D0"</span>,
+  <span class="json-key">"method"</span>: <span class="json-string">"RFID"</span>,
+  <span class="json-key">"device_id"</span>: <span class="json-string">"ESP32_01"</span>
+<span class="json-brace">}</span></pre>
+
+<!-- ========== SCENARIO 1: Successful ========== -->
+<div class="scenario-title">✅ Scenario 1: Attendance Marked Successfully</div>
+
+<div class="section-label">
+  <span>Response</span>
+  <span>
+    Status: <span class="status">200 OK</span> &nbsp;&nbsp;
+    <span class="time">Time: 189 ms &nbsp;&nbsp; Size: 142 B</span>
+  </span>
+</div>
+
+<pre><span class="json-brace">{</span>
+  <span class="json-key">"status"</span>: <span class="json-string">"known"</span>,
+  <span class="json-key">"name"</span>: <span class="json-string">"Aarav Poudel"</span>,
+  <span class="json-key">"message"</span>: <span class="json-string">"Attendance OK at 07:02"</span>,
+  <span class="json-key">"fingerprint_enrolled"</span>: <span class="json-bool">true</span>
+<span class="json-brace">}</span></pre>
+
+<!-- ========== SCENARIO 2: Rejected ========== -->
+<div class="scenario-title">❌ Scenario 2: No Active Class</div>
+
+<div class="section-label">
+  <span>Response</span>
+  <span>
+    Status: <span class="status">200 OK</span> &nbsp;&nbsp;
+    <span class="time">Time: 156 ms &nbsp;&nbsp; Size: 118 B</span>
+  </span>
+</div>
+
+<pre><span class="json-brace">{</span>
+  <span class="json-key">"status"</span>: <span class="json-string">"rejected"</span>,
+  <span class="json-key">"name"</span>: <span class="json-string">"Aarav Poudel"</span>,
+  <span class="json-key">"message"</span>: <span class="json-string">"No active class"</span>,
+  <span class="json-key">"fingerprint_enrolled"</span>: <span class="json-bool">true</span>
+<span class="json-brace">}</span></pre>
+
+<!-- ========== SCENARIO 3: New/Unregistered ========== -->
+<div class="scenario-title">⚠️ Scenario 3: Unregistered RFID</div>
+
+<div class="section-label">
+  <span>Response</span>
+  <span>
+    Status: <span class="status">200 OK</span> &nbsp;&nbsp;
+    <span class="time">Time: 112 ms &nbsp;&nbsp; Size: 105 B</span>
+  </span>
+</div>
+
+<pre><span class="json-brace">{</span>
+  <span class="json-key">"status"</span>: <span class="json-string">"new"</span>,
+  <span class="json-key">"message"</span>: <span class="json-string">"RFID not registered. Ask your admin to register your data."</span>,
+  <span class="json-key">"fingerprint_enrolled"</span>: <span class="json-bool">false</span>
+<span class="json-brace">}</span></pre>
+
+<div class="status-bar">
+  <span>POST /api/attendance</span>
+  <span>3 scenarios shown</span>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+node_modules/
+package-lock.json
+.env
+.env.local
+.env.production
+*.log
+
+# Go binaries
+backend/server
+backend/server.exe
+backend/*.exe
+
+# Local environment secrets
+backend/app.env

@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 22px; font-weight: bold; fill: #1a1a2e; }
+      .subtitle { font-size: 13px; fill: #555; }
+      .device-label { font-size: 15px; font-weight: bold; fill: #fff; }
+      .pin-label { font-size: 11px; fill: #333; font-family: Consolas, monospace; }
+      .pin-value { font-size: 11px; fill: #1a73e8; font-weight: bold; font-family: Consolas, monospace; }
+      .bus-label { font-size: 11px; font-weight: bold; fill: #fff; }
+      .wire { stroke-width: 2.2; fill: none; stroke-linecap: round; }
+      .note { font-size: 10px; fill: #777; font-style: italic; }
+    </style>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#888"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="720" rx="12" fill="#f8f9fc"/>
+
+  <!-- Title -->
+  <text x="550" y="38" text-anchor="middle" class="title">ESP32 Hardware Pin Configuration</text>
+  <text x="550" y="58" text-anchor="middle" class="subtitle">TapTrack: A Smart Tracking System</text>
+
+  <!-- ==================== ESP32 (Center) ==================== -->
+  <rect x="390" y="100" width="320" height="520" rx="16" fill="#2d3436" filter="url(#shadow)"/>
+  <rect x="395" y="105" width="310" height="510" rx="14" fill="#2d3436" stroke="#636e72" stroke-width="1"/>
+  <!-- ESP32 Header -->
+  <rect x="440" y="115" width="220" height="36" rx="8" fill="#0984e3"/>
+  <text x="550" y="139" text-anchor="middle" class="device-label" font-size="16">ESP32 DevKit</text>
+
+  <!-- Left side pins -->
+  <g>
+    <!-- GPIO 5 -->
+    <rect x="400" y="175" width="90" height="26" rx="4" fill="#dfe6e9"/>
+    <text x="445" y="193" text-anchor="middle" class="pin-value">GPIO 5</text>
+    <!-- GPIO 4 -->
+    <rect x="400" y="210" width="90" height="26" rx="4" fill="#dfe6e9"/>
+    <text x="445" y="228" text-anchor="middle" class="pin-value">GPIO 4</text>
+    <!-- GPIO 18 -->
+    <rect x="400" y="245" width="90" height="26" rx="4" fill="#dfe6e9"/>
+    <text x="445" y="263" text-anchor="middle" class="pin-value">GPIO 18</text>
+    <!-- GPIO 23 -->
+    <rect x="400" y="280" width="90" height="26" rx="4" fill="#dfe6e9"/>
+    <text x="445" y="298" text-anchor="middle" class="pin-value">GPIO 23</text>
+    <!-- GPIO 19 -->
+    <rect x="400" y="315" width="90" height="26" rx="4" fill="#dfe6e9"/>
+    <text x="445" y="333" text-anchor="middle" class="pin-value">GPIO 19</text>
+    <!-- 3V3 -->
+    <rect x="400" y="355" width="90" height="26" rx="4" fill="#ff7675"/>
+    <text x="445" y="373" text-anchor="middle" style="font-size:11px;font-weight:bold;fill:#fff;font-family:Consolas,monospace">3V3</text>
+  </g>
+
+  <!-- Right side pins -->
+  <g>
+    <!-- GPIO 21 -->
+    <rect x="610" y="175" width="90" height="26" rx="4" fill="#dfe6e9"/>
+    <text x="655" y="193" text-anchor="middle" class="pin-value">GPIO 21</text>
+    <!-- GPIO 22 -->
+    <rect x="610" y="210" width="90" height="26" rx="4" fill="#dfe6e9"/>
+    <text x="655" y="228" text-anchor="middle" class="pin-value">GPIO 22</text>
+    <!-- GPIO 16 -->
+    <rect x="610" y="280" width="90" height="26" rx="4" fill="#dfe6e9"/>
+    <text x="655" y="298" text-anchor="middle" class="pin-value">GPIO 16</text>
+    <!-- GPIO 17 -->
+    <rect x="610" y="315" width="90" height="26" rx="4" fill="#dfe6e9"/>
+    <text x="655" y="333" text-anchor="middle" class="pin-value">GPIO 17</text>
+    <!-- VIN -->
+    <rect x="610" y="355" width="90" height="26" rx="4" fill="#ff7675"/>
+    <text x="655" y="373" text-anchor="middle" style="font-size:11px;font-weight:bold;fill:#fff;font-family:Consolas,monospace">VIN (5V)</text>
+  </g>
+
+  <!-- GND -->
+  <rect x="505" y="395" width="90" height="26" rx="4" fill="#2d3436" stroke="#636e72"/>
+  <text x="550" y="413" text-anchor="middle" style="font-size:11px;font-weight:bold;fill:#b2bec3;font-family:Consolas,monospace">GND</text>
+
+  <!-- WiFi indicator -->
+  <rect x="470" y="450" width="160" height="50" rx="8" fill="#00b894" opacity="0.9"/>
+  <text x="550" y="472" text-anchor="middle" style="font-size:12px;font-weight:bold;fill:#fff;">Built-in WiFi</text>
+  <text x="550" y="490" text-anchor="middle" style="font-size:10px;fill:#d4ffec;">HTTP POST to Backend</text>
+
+  <!-- USB/Serial -->
+  <rect x="470" y="510" width="160" height="40" rx="8" fill="#636e72"/>
+  <text x="550" y="528" text-anchor="middle" style="font-size:11px;font-weight:bold;fill:#fff;">USB UART0</text>
+  <text x="550" y="543" text-anchor="middle" style="font-size:10px;fill:#dfe6e9;">Serial 115200 baud</text>
+
+  <!-- ==================== RFID RC522 (Left) ==================== -->
+  <rect x="30" y="130" width="260" height="300" rx="14" fill="#fff" stroke="#74b9ff" stroke-width="2" filter="url(#shadow)"/>
+  <!-- Header -->
+  <rect x="30" y="130" width="260" height="42" rx="14" fill="#0984e3"/>
+  <rect x="30" y="152" width="260" height="20" fill="#0984e3"/>
+  <text x="160" y="158" text-anchor="middle" class="device-label" font-size="14">MFRC522 RFID Reader</text>
+
+  <!-- SPI Bus badge -->
+  <rect x="60" y="182" width="50" height="20" rx="10" fill="#6c5ce7"/>
+  <text x="85" y="196" text-anchor="middle" class="bus-label" font-size="10">SPI</text>
+
+  <!-- RFID Pins -->
+  <g class="pin-label">
+    <text x="50" y="225" font-weight="bold">SDA (SS)</text>
+    <text x="240" y="225" text-anchor="end" class="pin-value">GPIO 5</text>
+    <line x1="50" y1="232" x2="270" y2="232" stroke="#dfe6e9" stroke-width="1"/>
+
+    <text x="50" y="255">RST</text>
+    <text x="240" y="255" text-anchor="end" class="pin-value">GPIO 4</text>
+    <line x1="50" y1="262" x2="270" y2="262" stroke="#dfe6e9" stroke-width="1"/>
+
+    <text x="50" y="285">SCK</text>
+    <text x="240" y="285" text-anchor="end" class="pin-value">GPIO 18</text>
+    <line x1="50" y1="292" x2="270" y2="292" stroke="#dfe6e9" stroke-width="1"/>
+
+    <text x="50" y="315">MOSI</text>
+    <text x="240" y="315" text-anchor="end" class="pin-value">GPIO 23</text>
+    <line x1="50" y1="322" x2="270" y2="322" stroke="#dfe6e9" stroke-width="1"/>
+
+    <text x="50" y="345">MISO</text>
+    <text x="240" y="345" text-anchor="end" class="pin-value">GPIO 19</text>
+    <line x1="50" y1="352" x2="270" y2="352" stroke="#dfe6e9" stroke-width="1"/>
+
+    <text x="50" y="375">VCC</text>
+    <text x="240" y="375" text-anchor="end" style="font-size:11px;fill:#e17055;font-weight:bold;font-family:Consolas,monospace">3.3V</text>
+    <line x1="50" y1="382" x2="270" y2="382" stroke="#dfe6e9" stroke-width="1"/>
+
+    <text x="50" y="405">GND</text>
+    <text x="240" y="405" text-anchor="end" style="font-size:11px;fill:#636e72;font-weight:bold;font-family:Consolas,monospace">GND</text>
+  </g>
+
+  <!-- ==================== LCD 16x2 (Top Right) ==================== -->
+  <rect x="810" y="130" width="260" height="220" rx="14" fill="#fff" stroke="#55efc4" stroke-width="2" filter="url(#shadow)"/>
+  <!-- Header -->
+  <rect x="810" y="130" width="260" height="42" rx="14" fill="#00b894"/>
+  <rect x="810" y="152" width="260" height="20" fill="#00b894"/>
+  <text x="940" y="158" text-anchor="middle" class="device-label" font-size="14">I2C LCD 16x2</text>
+
+  <!-- I2C Bus badge -->
+  <rect x="840" y="182" width="50" height="20" rx="10" fill="#fdcb6e"/>
+  <text x="865" y="196" text-anchor="middle" style="font-size:10px;font-weight:bold;fill:#2d3436;">I2C</text>
+
+  <!-- Address badge -->
+  <rect x="900" y="182" width="70" height="20" rx="10" fill="#dfe6e9"/>
+  <text x="935" y="196" text-anchor="middle" style="font-size:10px;font-weight:bold;fill:#2d3436;">Addr: 0x27</text>
+
+  <!-- LCD Pins -->
+  <g class="pin-label">
+    <text x="830" y="230">SDA</text>
+    <text x="1020" y="230" text-anchor="end" class="pin-value">GPIO 21</text>
+    <line x1="830" y1="237" x2="1050" y2="237" stroke="#dfe6e9" stroke-width="1"/>
+
+    <text x="830" y="260">SCL</text>
+    <text x="1020" y="260" text-anchor="end" class="pin-value">GPIO 22</text>
+    <line x1="830" y1="267" x2="1050" y2="267" stroke="#dfe6e9" stroke-width="1"/>
+
+    <text x="830" y="290">VCC</text>
+    <text x="1020" y="290" text-anchor="end" style="font-size:11px;fill:#e17055;font-weight:bold;font-family:Consolas,monospace">VIN (5V)</text>
+    <line x1="830" y1="297" x2="1050" y2="297" stroke="#dfe6e9" stroke-width="1"/>
+
+    <text x="830" y="320">GND</text>
+    <text x="1020" y="320" text-anchor="end" style="font-size:11px;fill:#636e72;font-weight:bold;font-family:Consolas,monospace">GND</text>
+  </g>
+
+  <!-- ==================== Fingerprint Sensor (Bottom Right) ==================== -->
+  <rect x="810" y="380" width="260" height="220" rx="14" fill="#fff" stroke="#a29bfe" stroke-width="2" filter="url(#shadow)"/>
+  <!-- Header -->
+  <rect x="810" y="380" width="260" height="42" rx="14" fill="#6c5ce7"/>
+  <rect x="810" y="402" width="260" height="20" fill="#6c5ce7"/>
+  <text x="940" y="408" text-anchor="middle" class="device-label" font-size="13">Adafruit Fingerprint</text>
+
+  <!-- UART Bus badge -->
+  <rect x="840" y="432" width="60" height="20" rx="10" fill="#e17055"/>
+  <text x="870" y="446" text-anchor="middle" class="bus-label" font-size="10">UART2</text>
+
+  <!-- Baud badge -->
+  <rect x="910" y="432" width="80" height="20" rx="10" fill="#dfe6e9"/>
+  <text x="950" y="446" text-anchor="middle" style="font-size:10px;font-weight:bold;fill:#2d3436;">57600 baud</text>
+
+  <!-- Fingerprint Pins -->
+  <g class="pin-label">
+    <text x="830" y="478">TX (sensor)</text>
+    <text x="1020" y="478" text-anchor="end" class="pin-value">GPIO 16 (RX)</text>
+    <line x1="830" y1="485" x2="1050" y2="485" stroke="#dfe6e9" stroke-width="1"/>
+
+    <text x="830" y="508">RX (sensor)</text>
+    <text x="1020" y="508" text-anchor="end" class="pin-value">GPIO 17 (TX)</text>
+    <line x1="830" y1="515" x2="1050" y2="515" stroke="#dfe6e9" stroke-width="1"/>
+
+    <text x="830" y="538">VCC</text>
+    <text x="1020" y="538" text-anchor="end" style="font-size:11px;fill:#e17055;font-weight:bold;font-family:Consolas,monospace">VIN (5V)</text>
+    <line x1="830" y1="545" x2="1050" y2="545" stroke="#dfe6e9" stroke-width="1"/>
+
+    <text x="830" y="568">GND</text>
+    <text x="1020" y="568" text-anchor="end" style="font-size:11px;fill:#636e72;font-weight:bold;font-family:Consolas,monospace">GND</text>
+  </g>
+
+  <!-- ==================== WIRES ==================== -->
+
+  <!-- RFID to ESP32 wires (SPI - blue) -->
+  <path d="M290,220 L400,188" class="wire" stroke="#0984e3"/>
+  <path d="M290,250 L400,223" class="wire" stroke="#0984e3"/>
+  <path d="M290,280 L400,258" class="wire" stroke="#0984e3"/>
+  <path d="M290,310 L400,293" class="wire" stroke="#0984e3"/>
+  <path d="M290,340 L400,328" class="wire" stroke="#0984e3"/>
+  <!-- RFID power -->
+  <path d="M290,370 L400,368" class="wire" stroke="#e17055" stroke-dasharray="6,3"/>
+  <path d="M290,400 L505,408" class="wire" stroke="#636e72" stroke-dasharray="6,3"/>
+
+  <!-- LCD to ESP32 wires (I2C - green) -->
+  <path d="M810,225 L700,188" class="wire" stroke="#00b894"/>
+  <path d="M810,255 L700,223" class="wire" stroke="#00b894"/>
+  <!-- LCD power -->
+  <path d="M810,285 L700,368" class="wire" stroke="#e17055" stroke-dasharray="6,3"/>
+  <path d="M810,315 L595,408" class="wire" stroke="#636e72" stroke-dasharray="6,3"/>
+
+  <!-- Fingerprint to ESP32 wires (UART - purple) -->
+  <path d="M810,473 L700,293" class="wire" stroke="#6c5ce7"/>
+  <path d="M810,503 L700,328" class="wire" stroke="#6c5ce7"/>
+  <!-- Fingerprint power -->
+  <path d="M810,533 L700,368" class="wire" stroke="#e17055" stroke-dasharray="6,3"/>
+  <path d="M810,563 L595,408" class="wire" stroke="#636e72" stroke-dasharray="6,3"/>
+
+  <!-- ==================== LEGEND ==================== -->
+  <rect x="30" y="470" width="260" height="185" rx="12" fill="#fff" stroke="#dfe6e9" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="160" y="497" text-anchor="middle" style="font-size:13px;font-weight:bold;fill:#2d3436;">Communication Buses</text>
+
+  <!-- SPI -->
+  <line x1="55" y1="520" x2="95" y2="520" stroke="#0984e3" stroke-width="3"/>
+  <rect x="105" y="510" width="40" height="20" rx="8" fill="#6c5ce7"/>
+  <text x="125" y="524" text-anchor="middle" class="bus-label" font-size="9">SPI</text>
+  <text x="155" y="524" class="pin-label" font-size="10">RFID Reader</text>
+
+  <!-- I2C -->
+  <line x1="55" y1="550" x2="95" y2="550" stroke="#00b894" stroke-width="3"/>
+  <rect x="105" y="540" width="40" height="20" rx="8" fill="#fdcb6e"/>
+  <text x="125" y="554" text-anchor="middle" style="font-size:9px;font-weight:bold;fill:#2d3436;">I2C</text>
+  <text x="155" y="554" class="pin-label" font-size="10">LCD Display</text>
+
+  <!-- UART -->
+  <line x1="55" y1="580" x2="95" y2="580" stroke="#6c5ce7" stroke-width="3"/>
+  <rect x="105" y="570" width="50" height="20" rx="8" fill="#e17055"/>
+  <text x="130" y="584" text-anchor="middle" class="bus-label" font-size="9">UART2</text>
+  <text x="165" y="584" class="pin-label" font-size="10">Fingerprint</text>
+
+  <!-- Power -->
+  <line x1="55" y1="610" x2="95" y2="610" stroke="#e17055" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="105" y="614" class="pin-label" font-size="10">Power (3.3V / 5V)</text>
+
+  <!-- GND -->
+  <line x1="55" y1="635" x2="95" y2="635" stroke="#636e72" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="105" y="639" class="pin-label" font-size="10">Ground (GND)</text>
+
+  <!-- ==================== FOOTER ==================== -->
+  <text x="550" y="685" text-anchor="middle" class="note">Source: codeforesp32/codeforesp32.ino | TapTrack: A Smart Tracking System</text>
+  <text x="550" y="700" text-anchor="middle" class="note">SPI uses ESP32 default VSPI pins (18, 23, 19) | I2C uses default pins (21, 22) | UART2 on pins 16, 17</text>
+
+</svg>

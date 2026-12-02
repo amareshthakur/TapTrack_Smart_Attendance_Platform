@@ -1,0 +1,2 @@
+-- Classrooms seeding has been removed.
+-- Administrators/HOD will create classrooms dynamically through the Admin/HOD panels.

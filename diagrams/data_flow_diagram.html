@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Data Flow Diagram - Attendance System</title>
+<style>
+  @page { size: A4 landscape; margin: 10mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #fff; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 10px; gap: 40px; }
+  svg { max-width: 100%; height: auto; }
+  @media print {
+    body { padding: 0; }
+    svg { width: 100%; }
+    .page-break { page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================== LEVEL 0 ======================== -->
+<svg viewBox="0 0 1100 620" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+
+  <text x="550" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#222">Data Flow Diagram — Level 0 (Context Diagram)</text>
+
+  <!-- ===== CENTRAL PROCESS ===== -->
+  <circle cx="550" cy="320" r="90" fill="#e8f0fe" stroke="#3366cc" stroke-width="2.5"/>
+  <text x="550" y="310" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">0.0</text>
+  <text x="550" y="330" text-anchor="middle" font-size="13" fill="#222">Attendance</text>
+  <text x="550" y="348" text-anchor="middle" font-size="13" fill="#222">Management System</text>
+
+  <!-- ===== EXTERNAL ENTITIES (Rectangles) ===== -->
+
+  <!-- Student -->
+  <rect x="30" y="100" width="130" height="50" rx="4" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="95" y="130" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Student</text>
+
+  <!-- Teacher -->
+  <rect x="30" y="290" width="130" height="50" rx="4" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="95" y="320" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Teacher</text>
+
+  <!-- Admin / HOD -->
+  <rect x="30" y="480" width="130" height="50" rx="4" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="95" y="510" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Admin / HOD</text>
+
+  <!-- ESP32 Device -->
+  <rect x="940" y="100" width="130" height="50" rx="4" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="1005" y="130" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">ESP32 Device</text>
+
+  <!-- ===== DATA STORES (Open Rectangles) ===== -->
+
+  <!-- PostgreSQL -->
+  <line x1="880" y1="290" x2="880" y2="350" stroke="#333" stroke-width="2"/>
+  <line x1="880" y1="290" x2="1070" y2="290" stroke="#333" stroke-width="2"/>
+  <line x1="880" y1="350" x2="1070" y2="350" stroke="#333" stroke-width="2"/>
+  <text x="895" y="310" font-size="11" fill="#888">D1</text>
+  <line x1="915" y1="290" x2="915" y2="350" stroke="#aaa" stroke-width="1"/>
+  <text x="990" y="326" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">PostgreSQL</text>
+
+  <!-- Brevo -->
+  <line x1="880" y1="420" x2="880" y2="480" stroke="#333" stroke-width="2"/>
+  <line x1="880" y1="420" x2="1070" y2="420" stroke="#333" stroke-width="2"/>
+  <line x1="880" y1="480" x2="1070" y2="480" stroke="#333" stroke-width="2"/>
+  <text x="895" y="440" font-size="11" fill="#888">D2</text>
+  <line x1="915" y1="420" x2="915" y2="480" stroke="#aaa" stroke-width="1"/>
+  <text x="990" y="456" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Brevo Email</text>
+
+  <!-- Cloudinary -->
+  <line x1="880" y1="530" x2="880" y2="590" stroke="#333" stroke-width="2"/>
+  <line x1="880" y1="530" x2="1070" y2="530" stroke="#333" stroke-width="2"/>
+  <line x1="880" y1="590" x2="1070" y2="590" stroke="#333" stroke-width="2"/>
+  <text x="895" y="550" font-size="11" fill="#888">D3</text>
+  <line x1="915" y1="530" x2="915" y2="590" stroke="#aaa" stroke-width="1"/>
+  <text x="990" y="566" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Cloudinary</text>
+
+  <!-- ===== DATA FLOWS (Arrows) ===== -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- Student → System -->
+  <line x1="160" y1="115" x2="465" y2="275" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="250" y="175" font-size="10" fill="#555" transform="rotate(-22, 250, 175)">signup, login, view attendance</text>
+
+  <!-- System → Student -->
+  <line x1="465" y1="290" x2="160" y2="135" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="260" y="230" font-size="10" fill="#555" transform="rotate(-22, 260, 230)">dashboard, records, routine</text>
+
+  <!-- Teacher → System -->
+  <line x1="160" y1="305" x2="460" y2="310" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="280" y="296" font-size="10" fill="#555">login, mark/edit attendance</text>
+
+  <!-- System → Teacher -->
+  <line x1="460" y1="330" x2="160" y2="325" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="270" y="348" font-size="10" fill="#555">subjects, attendance sheet</text>
+
+  <!-- Admin → System -->
+  <line x1="160" y1="495" x2="470" y2="385" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="230" y="430" font-size="10" fill="#555" transform="rotate(20, 230, 430)">manage users, subjects, routines</text>
+
+  <!-- System → Admin -->
+  <line x1="470" y1="375" x2="160" y2="510" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="240" y="475" font-size="10" fill="#555" transform="rotate(20, 240, 475)">stats, overview, user lists</text>
+
+  <!-- ESP32 → System -->
+  <line x1="940" y1="115" x2="635" y2="275" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="780" y="170" font-size="10" fill="#555" transform="rotate(24, 780, 170)">RFID / fingerprint scan</text>
+
+  <!-- System → ESP32 -->
+  <line x1="635" y1="290" x2="940" y2="135" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="800" y="230" font-size="10" fill="#555" transform="rotate(24, 800, 230)">status, student name</text>
+
+  <!-- System → PostgreSQL -->
+  <line x1="640" y1="315" x2="878" y2="315" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="740" y="306" font-size="10" fill="#555">read / write data</text>
+  <line x1="878" y1="330" x2="640" y2="330" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- System → Brevo -->
+  <line x1="620" y1="390" x2="878" y2="445" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="720" y="405" font-size="10" fill="#555">send OTP email</text>
+
+  <!-- System → Cloudinary -->
+  <line x1="610" y1="405" x2="878" y2="555" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="690" y="500" font-size="10" fill="#555" transform="rotate(28, 690, 500)">upload / retrieve images</text>
+
+  <!-- Legend -->
+  <rect x="30" y="570" width="300" height="45" rx="4" fill="#f9f9f9" stroke="#ddd" stroke-width="1"/>
+  <text x="45" y="588" font-size="10" font-weight="bold" fill="#555">Legend:</text>
+  <rect x="45" y="596" width="30" height="14" rx="2" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="82" y="607" font-size="10" fill="#555">External Entity</text>
+  <circle cx="170" cy="603" r="8" fill="#e8f0fe" stroke="#3366cc" stroke-width="1.5"/>
+  <text x="184" y="607" font-size="10" fill="#555">Process</text>
+  <line x1="240" y1="596" x2="240" y2="610" stroke="#333" stroke-width="1.5"/>
+  <line x1="240" y1="596" x2="290" y2="596" stroke="#333" stroke-width="1.5"/>
+  <line x1="240" y1="610" x2="290" y2="610" stroke="#333" stroke-width="1.5"/>
+  <text x="296" y="607" font-size="10" fill="#555">Data Store</text>
+
+</svg>
+
+<!-- ======================== LEVEL 1 ======================== -->
+<div class="page-break"></div>
+
+<svg viewBox="0 0 1100 700" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+
+  <text x="550" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#222">Data Flow Diagram — Level 1 (Process Breakdown)</text>
+
+  <defs>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- ===== EXTERNAL ENTITIES ===== -->
+  <rect x="20" y="60" width="120" height="45" rx="4" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="80" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Student</text>
+
+  <rect x="20" y="240" width="120" height="45" rx="4" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="80" y="268" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Teacher</text>
+
+  <rect x="20" y="420" width="120" height="45" rx="4" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="80" y="448" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Admin / HOD</text>
+
+  <rect x="20" y="580" width="120" height="45" rx="4" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="80" y="608" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">ESP32 Device</text>
+
+  <!-- ===== PROCESSES (Circles) ===== -->
+
+  <!-- P1: Authentication -->
+  <circle cx="340" cy="82" r="50" fill="#e8f0fe" stroke="#3366cc" stroke-width="2"/>
+  <text x="340" y="74" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">1.0</text>
+  <text x="340" y="92" text-anchor="middle" font-size="11" fill="#222">Authentication</text>
+
+  <!-- P2: Profile Mgmt -->
+  <circle cx="340" cy="220" r="50" fill="#e8f4e8" stroke="#2d8a2d" stroke-width="2"/>
+  <text x="340" y="212" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">2.0</text>
+  <text x="340" y="230" text-anchor="middle" font-size="11" fill="#222">Profile Mgmt</text>
+
+  <!-- P3: Academic Mgmt -->
+  <circle cx="340" cy="380" r="50" fill="#fff8e1" stroke="#e6a700" stroke-width="2"/>
+  <text x="340" y="372" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">3.0</text>
+  <text x="340" y="390" text-anchor="middle" font-size="11" fill="#222">Academic Mgmt</text>
+
+  <!-- P4: Routine Mgmt -->
+  <circle cx="570" cy="440" r="50" fill="#f3e8ff" stroke="#7733cc" stroke-width="2"/>
+  <text x="570" y="432" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">4.0</text>
+  <text x="570" y="450" text-anchor="middle" font-size="11" fill="#222">Routine Mgmt</text>
+
+  <!-- P5: Attendance Processing -->
+  <circle cx="570" cy="580" r="55" fill="#fde8e8" stroke="#cc3333" stroke-width="2"/>
+  <text x="570" y="572" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">5.0</text>
+  <text x="570" y="590" text-anchor="middle" font-size="11" fill="#222">Attendance</text>
+  <text x="570" y="604" text-anchor="middle" font-size="11" fill="#222">Processing</text>
+
+  <!-- P6: Dashboard -->
+  <circle cx="570" cy="180" r="50" fill="#e8eef8" stroke="#556688" stroke-width="2"/>
+  <text x="570" y="172" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">6.0</text>
+  <text x="570" y="190" text-anchor="middle" font-size="11" fill="#222">Dashboard</text>
+
+  <!-- ===== DATA STORES ===== -->
+
+  <!-- D1: PostgreSQL -->
+  <line x1="830" y1="280" x2="830" y2="340" stroke="#333" stroke-width="2"/>
+  <line x1="830" y1="280" x2="1020" y2="280" stroke="#333" stroke-width="2"/>
+  <line x1="830" y1="340" x2="1020" y2="340" stroke="#333" stroke-width="2"/>
+  <text x="845" y="300" font-size="11" fill="#888">D1</text>
+  <line x1="865" y1="280" x2="865" y2="340" stroke="#aaa" stroke-width="1"/>
+  <text x="940" y="316" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">PostgreSQL</text>
+
+  <!-- D2: Brevo -->
+  <line x1="830" y1="80" x2="830" y2="130" stroke="#333" stroke-width="2"/>
+  <line x1="830" y1="80" x2="1020" y2="80" stroke="#333" stroke-width="2"/>
+  <line x1="830" y1="130" x2="1020" y2="130" stroke="#333" stroke-width="2"/>
+  <text x="845" y="100" font-size="11" fill="#888">D2</text>
+  <line x1="865" y1="80" x2="865" y2="130" stroke="#aaa" stroke-width="1"/>
+  <text x="940" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Brevo Email</text>
+
+  <!-- D3: Cloudinary -->
+  <line x1="830" y1="180" x2="830" y2="230" stroke="#333" stroke-width="2"/>
+  <line x1="830" y1="180" x2="1020" y2="180" stroke="#333" stroke-width="2"/>
+  <line x1="830" y1="230" x2="1020" y2="230" stroke="#333" stroke-width="2"/>
+  <text x="845" y="200" font-size="11" fill="#888">D3</text>
+  <line x1="865" y1="180" x2="865" y2="230" stroke="#aaa" stroke-width="1"/>
+  <text x="940" y="212" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Cloudinary</text>
+
+  <!-- ===== DATA FLOWS ===== -->
+
+  <!-- Student → P1 (Auth) -->
+  <line x1="140" y1="75" x2="288" y2="75" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="200" y="67" font-size="9" fill="#555">email, password</text>
+
+  <!-- Student → P2 (Profile) -->
+  <line x1="140" y1="95" x2="290" y2="200" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="170" y="155" font-size="9" fill="#555">profile data, image</text>
+
+  <!-- Student → P6 (Dashboard) -->
+  <line x1="130" y1="62" x2="522" y2="168" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="300" y="98" font-size="9" fill="#555">view request</text>
+
+  <!-- P6 → Student -->
+  <line x1="522" y1="180" x2="130" y2="68" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="330" y="140" font-size="9" fill="#555">attendance data, stats</text>
+
+  <!-- Teacher → P1 (Auth) -->
+  <line x1="140" y1="250" x2="300" y2="115" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="188" y="190" font-size="9" fill="#555">credentials</text>
+
+  <!-- Teacher → P5 (Attendance) -->
+  <line x1="140" y1="270" x2="516" y2="572" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="260" y="420" font-size="9" fill="#555" transform="rotate(38, 260, 420)">mark / edit attendance</text>
+
+  <!-- Teacher → P4 (Routine) -->
+  <line x1="140" y1="260" x2="520" y2="432" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="280" y="340" font-size="9" fill="#555" transform="rotate(30, 280, 340)">request change</text>
+
+  <!-- Admin → P3 (Academic) -->
+  <line x1="140" y1="435" x2="290" y2="395" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="180" y="408" font-size="9" fill="#555">departments, subjects</text>
+
+  <!-- Admin → P4 (Routine) -->
+  <line x1="140" y1="445" x2="520" y2="445" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="290" y="460" font-size="9" fill="#555">create routine, add slots</text>
+
+  <!-- Admin → P6 (Dashboard) -->
+  <line x1="120" y1="420" x2="530" y2="210" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="270" y="305" font-size="9" fill="#555" transform="rotate(-30, 270, 305)">view stats</text>
+
+  <!-- ESP32 → P5 (Attendance) -->
+  <line x1="140" y1="600" x2="514" y2="590" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="280" y="586" font-size="9" fill="#555">RFID / fingerprint scan</text>
+
+  <!-- P5 → ESP32 -->
+  <line x1="514" y1="600" x2="140" y2="610" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="290" y="618" font-size="9" fill="#555">status, student name</text>
+
+  <!-- P1 → D2 (Brevo) -->
+  <line x1="390" y1="72" x2="828" y2="100" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="570" y="76" font-size="9" fill="#555">send OTP email</text>
+
+  <!-- P2 → D3 (Cloudinary) -->
+  <line x1="390" y1="210" x2="828" y2="205" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="570" y="200" font-size="9" fill="#555">upload profile image</text>
+
+  <!-- P1 → D1 (DB) -->
+  <line x1="370" y1="125" x2="828" y2="290" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="560" y="220" font-size="9" fill="#555" transform="rotate(18, 560, 220)">users, sessions, tokens</text>
+
+  <!-- P2 → D1 -->
+  <line x1="385" y1="245" x2="828" y2="295" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="590" y="260" font-size="9" fill="#555">student / teacher profiles</text>
+
+  <!-- P3 → D1 -->
+  <line x1="390" y1="380" x2="828" y2="320" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="590" y="358" font-size="9" fill="#555">academic data</text>
+
+  <!-- P4 → D1 -->
+  <line x1="620" y1="435" x2="828" y2="335" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="740" y="370" font-size="9" fill="#555">routines, slots</text>
+
+  <!-- P5 → D1 -->
+  <line x1="625" y1="575" x2="830" y2="340" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="760" y="460" font-size="9" fill="#555" transform="rotate(-45, 760, 460)">attendance records</text>
+
+  <!-- P6 → D1 -->
+  <line x1="620" y1="185" x2="828" y2="285" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="730" y="228" font-size="9" fill="#555">query stats</text>
+
+  <!-- D1 → P6 -->
+  <line x1="828" y1="295" x2="620" y2="195" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="750" y="252" font-size="9" fill="#555">aggregated data</text>
+
+  <!-- Legend -->
+  <rect x="20" y="655" width="450" height="35" rx="4" fill="#f9f9f9" stroke="#ddd" stroke-width="1"/>
+  <text x="35" y="676" font-size="10" font-weight="bold" fill="#555">Legend:</text>
+  <rect x="90" y="665" width="28" height="16" rx="2" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="125" y="678" font-size="10" fill="#555">External Entity</text>
+  <circle cx="230" cy="673" r="9" fill="#e8f0fe" stroke="#3366cc" stroke-width="1.5"/>
+  <text x="245" y="678" font-size="10" fill="#555">Process</text>
+  <line x1="300" y1="665" x2="300" y2="681" stroke="#333" stroke-width="1.5"/>
+  <line x1="300" y1="665" x2="345" y2="665" stroke="#333" stroke-width="1.5"/>
+  <line x1="300" y1="681" x2="345" y2="681" stroke="#333" stroke-width="1.5"/>
+  <text x="352" y="678" font-size="10" fill="#555">Data Store</text>
+  <line x1="415" y1="673" x2="445" y2="673" stroke="#555" stroke-width="1.3" marker-end="url(#arrow2)"/>
+  <text x="450" y="678" font-size="10" fill="#555">Data Flow</text>
+
+</svg>
+
+</body>
+</html>

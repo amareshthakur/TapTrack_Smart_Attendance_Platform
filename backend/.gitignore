@@ -1,0 +1,24 @@
+# Add environment configuration file to .gitignore
+# This file should NEVER be committed to version control
+app.env
+.env
+.env.local
+.env.production
+
+# IDE
+.idea/
+.vscode/
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+tmp/
+
+# Build directories
+dist/
+build/

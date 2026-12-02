@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Use Case Diagram - Attendance System</title>
+<style>
+  @page { size: A4 landscape; margin: 10mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #fff; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 10px; }
+  svg { max-width: 100%; height: auto; }
+  @media print {
+    body { padding: 0; }
+    svg { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1200 820" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+
+  <!-- Title -->
+  <text x="600" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#222">Use Case Diagram — Attendance Management System</text>
+
+  <!-- System Boundary -->
+  <rect x="220" y="50" width="760" height="750" rx="18" fill="#f8faff" stroke="#3366cc" stroke-width="2.5" stroke-dasharray="8,4"/>
+  <text x="600" y="78" text-anchor="middle" font-size="15" font-weight="bold" fill="#3366cc">Attendance Management System</text>
+
+  <!-- ==================== ACTORS (Stick Figures) ==================== -->
+
+  <!-- Student Actor (left) -->
+  <g transform="translate(60, 160)">
+    <circle cx="0" cy="0" r="12" fill="none" stroke="#333" stroke-width="2"/>
+    <line x1="0" y1="12" x2="0" y2="40" stroke="#333" stroke-width="2"/>
+    <line x1="-16" y1="24" x2="16" y2="24" stroke="#333" stroke-width="2"/>
+    <line x1="0" y1="40" x2="-14" y2="58" stroke="#333" stroke-width="2"/>
+    <line x1="0" y1="40" x2="14" y2="58" stroke="#333" stroke-width="2"/>
+    <text x="0" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Student</text>
+  </g>
+
+  <!-- Teacher Actor (left) -->
+  <g transform="translate(60, 380)">
+    <circle cx="0" cy="0" r="12" fill="none" stroke="#333" stroke-width="2"/>
+    <line x1="0" y1="12" x2="0" y2="40" stroke="#333" stroke-width="2"/>
+    <line x1="-16" y1="24" x2="16" y2="24" stroke="#333" stroke-width="2"/>
+    <line x1="0" y1="40" x2="-14" y2="58" stroke="#333" stroke-width="2"/>
+    <line x1="0" y1="40" x2="14" y2="58" stroke="#333" stroke-width="2"/>
+    <text x="0" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Teacher</text>
+  </g>
+
+  <!-- CR / VCR Actor (left) -->
+  <g transform="translate(60, 580)">
+    <circle cx="0" cy="0" r="12" fill="none" stroke="#333" stroke-width="2"/>
+    <line x1="0" y1="12" x2="0" y2="40" stroke="#333" stroke-width="2"/>
+    <line x1="-16" y1="24" x2="16" y2="24" stroke="#333" stroke-width="2"/>
+    <line x1="0" y1="40" x2="-14" y2="58" stroke="#333" stroke-width="2"/>
+    <line x1="0" y1="40" x2="14" y2="58" stroke="#333" stroke-width="2"/>
+    <text x="0" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">CR / VCR</text>
+  </g>
+
+  <!-- Admin / HOD Actor (right) -->
+  <g transform="translate(1140, 220)">
+    <circle cx="0" cy="0" r="12" fill="none" stroke="#333" stroke-width="2"/>
+    <line x1="0" y1="12" x2="0" y2="40" stroke="#333" stroke-width="2"/>
+    <line x1="-16" y1="24" x2="16" y2="24" stroke="#333" stroke-width="2"/>
+    <line x1="0" y1="40" x2="-14" y2="58" stroke="#333" stroke-width="2"/>
+    <line x1="0" y1="40" x2="14" y2="58" stroke="#333" stroke-width="2"/>
+    <text x="0" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Admin / HOD</text>
+  </g>
+
+  <!-- ESP32 Device Actor (right) -->
+  <g transform="translate(1140, 560)">
+    <circle cx="0" cy="0" r="12" fill="none" stroke="#333" stroke-width="2"/>
+    <line x1="0" y1="12" x2="0" y2="40" stroke="#333" stroke-width="2"/>
+    <line x1="-16" y1="24" x2="16" y2="24" stroke="#333" stroke-width="2"/>
+    <line x1="0" y1="40" x2="-14" y2="58" stroke="#333" stroke-width="2"/>
+    <line x1="0" y1="40" x2="14" y2="58" stroke="#333" stroke-width="2"/>
+    <text x="0" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">ESP32 Device</text>
+  </g>
+
+  <!-- ==================== USE CASES (Ovals) ==================== -->
+
+  <!-- Auth Group Label -->
+  <text x="420" y="108" font-size="11" fill="#888" font-style="italic">Authentication</text>
+
+  <!-- UC1: Sign Up -->
+  <ellipse cx="400" cy="140" rx="90" ry="24" fill="#e8f0fe" stroke="#3366cc" stroke-width="1.5"/>
+  <text x="400" y="145" text-anchor="middle" font-size="12" fill="#222">Sign Up</text>
+
+  <!-- UC2: Verify Email -->
+  <ellipse cx="600" cy="140" rx="90" ry="24" fill="#e8f0fe" stroke="#3366cc" stroke-width="1.5"/>
+  <text x="600" y="145" text-anchor="middle" font-size="12" fill="#222">Verify Email (OTP)</text>
+
+  <!-- UC3: Login -->
+  <ellipse cx="800" cy="140" rx="90" ry="24" fill="#e8f0fe" stroke="#3366cc" stroke-width="1.5"/>
+  <text x="800" y="145" text-anchor="middle" font-size="12" fill="#222">Login</text>
+
+  <!-- UC4: Complete Profile -->
+  <ellipse cx="400" cy="200" rx="90" ry="24" fill="#e8f0fe" stroke="#3366cc" stroke-width="1.5"/>
+  <text x="400" y="205" text-anchor="middle" font-size="12" fill="#222">Complete Profile</text>
+
+  <!-- Student Group Label -->
+  <text x="310" y="258" font-size="11" fill="#888" font-style="italic">Student Functions</text>
+
+  <!-- UC5: View Attendance -->
+  <ellipse cx="380" cy="290" rx="100" ry="24" fill="#e8f4e8" stroke="#2d8a2d" stroke-width="1.5"/>
+  <text x="380" y="295" text-anchor="middle" font-size="12" fill="#222">View Attendance</text>
+
+  <!-- UC6: View Routine -->
+  <ellipse cx="620" cy="290" rx="100" ry="24" fill="#e8f4e8" stroke="#2d8a2d" stroke-width="1.5"/>
+  <text x="620" y="295" text-anchor="middle" font-size="12" fill="#222">View Class Routine</text>
+
+  <!-- UC7: Enroll Fingerprint -->
+  <ellipse cx="380" cy="350" rx="100" ry="24" fill="#e8f4e8" stroke="#2d8a2d" stroke-width="1.5"/>
+  <text x="380" y="355" text-anchor="middle" font-size="12" fill="#222">Enroll Fingerprint</text>
+
+  <!-- Teacher Group Label -->
+  <text x="310" y="408" font-size="11" fill="#888" font-style="italic">Teacher Functions</text>
+
+  <!-- UC8: Mark Attendance -->
+  <ellipse cx="380" cy="440" rx="110" ry="24" fill="#fff8e1" stroke="#e6a700" stroke-width="1.5"/>
+  <text x="380" y="445" text-anchor="middle" font-size="12" fill="#222">Mark Attendance</text>
+
+  <!-- UC9: Edit Attendance -->
+  <ellipse cx="620" cy="440" rx="110" ry="24" fill="#fff8e1" stroke="#e6a700" stroke-width="1.5"/>
+  <text x="620" y="445" text-anchor="middle" font-size="12" fill="#222">Edit Attendance</text>
+
+  <!-- UC10: View Subject Attendance -->
+  <ellipse cx="380" cy="500" rx="110" ry="24" fill="#fff8e1" stroke="#e6a700" stroke-width="1.5"/>
+  <text x="380" y="505" text-anchor="middle" font-size="12" fill="#222">View Subject Attendance</text>
+
+  <!-- UC11: Request Routine Change -->
+  <ellipse cx="620" cy="500" rx="110" ry="24" fill="#fff8e1" stroke="#e6a700" stroke-width="1.5"/>
+  <text x="620" y="505" text-anchor="middle" font-size="12" fill="#222">Request Routine Change</text>
+
+  <!-- CR Group Label -->
+  <text x="310" y="558" font-size="11" fill="#888" font-style="italic">Class Rep Functions</text>
+
+  <!-- UC12: Approve Routine Requests -->
+  <ellipse cx="420" cy="590" rx="120" ry="24" fill="#f3e8ff" stroke="#7733cc" stroke-width="1.5"/>
+  <text x="420" y="595" text-anchor="middle" font-size="12" fill="#222">Approve Routine Requests</text>
+
+  <!-- Admin Group Label -->
+  <text x="610" y="258" font-size="11" fill="#888" font-style="italic">Administration</text>
+
+  <!-- UC13: Manage Users & Roles -->
+  <ellipse cx="830" cy="290" rx="110" ry="24" fill="#fde8e8" stroke="#cc3333" stroke-width="1.5"/>
+  <text x="830" y="295" text-anchor="middle" font-size="12" fill="#222">Manage Users &amp; Roles</text>
+
+  <!-- UC14: Manage Subjects -->
+  <ellipse cx="830" cy="350" rx="110" ry="24" fill="#fde8e8" stroke="#cc3333" stroke-width="1.5"/>
+  <text x="830" y="355" text-anchor="middle" font-size="12" fill="#222">Manage Subjects</text>
+
+  <!-- UC15: Assign Teachers -->
+  <ellipse cx="830" cy="410" rx="110" ry="24" fill="#fde8e8" stroke="#cc3333" stroke-width="1.5"/>
+  <text x="830" y="415" text-anchor="middle" font-size="12" fill="#222">Assign Teachers</text>
+
+  <!-- UC16: Create Routines -->
+  <ellipse cx="830" cy="470" rx="110" ry="24" fill="#fde8e8" stroke="#cc3333" stroke-width="1.5"/>
+  <text x="830" y="475" text-anchor="middle" font-size="12" fill="#222">Create &amp; Edit Routines</text>
+
+  <!-- UC17: View Department Stats -->
+  <ellipse cx="830" cy="530" rx="110" ry="24" fill="#fde8e8" stroke="#cc3333" stroke-width="1.5"/>
+  <text x="830" y="535" text-anchor="middle" font-size="12" fill="#222">View Department Stats</text>
+
+  <!-- Device Group Label -->
+  <text x="610" y="648" font-size="11" fill="#888" font-style="italic">Hardware Attendance</text>
+
+  <!-- UC18: Scan RFID -->
+  <ellipse cx="620" cy="680" rx="100" ry="24" fill="#e8eef8" stroke="#556688" stroke-width="1.5"/>
+  <text x="620" y="685" text-anchor="middle" font-size="12" fill="#222">Scan RFID Card</text>
+
+  <!-- UC19: Scan Fingerprint -->
+  <ellipse cx="620" cy="740" rx="100" ry="24" fill="#e8eef8" stroke="#556688" stroke-width="1.5"/>
+  <text x="620" y="745" text-anchor="middle" font-size="12" fill="#222">Scan Fingerprint</text>
+
+  <!-- UC20: Auto-mark Attendance -->
+  <ellipse cx="870" cy="710" rx="100" ry="24" fill="#e8eef8" stroke="#556688" stroke-width="1.5"/>
+  <text x="870" y="715" text-anchor="middle" font-size="12" fill="#222">Auto-mark Attendance</text>
+
+  <!-- ==================== CONNECTIONS ==================== -->
+
+  <!-- Student → Auth -->
+  <line x1="80" y1="170" x2="310" y2="140" stroke="#555" stroke-width="1.2"/>
+  <line x1="80" y1="170" x2="510" y2="140" stroke="#555" stroke-width="1.2"/>
+  <line x1="80" y1="180" x2="310" y2="200" stroke="#555" stroke-width="1.2"/>
+
+  <!-- Student → Student Functions -->
+  <line x1="80" y1="190" x2="280" y2="290" stroke="#555" stroke-width="1.2"/>
+  <line x1="80" y1="190" x2="520" y2="290" stroke="#555" stroke-width="1.2"/>
+  <line x1="80" y1="195" x2="280" y2="350" stroke="#555" stroke-width="1.2"/>
+
+  <!-- Teacher → Auth -->
+  <line x1="80" y1="380" x2="710" y2="140" stroke="#555" stroke-width="1.2"/>
+  <line x1="80" y1="380" x2="310" y2="200" stroke="#555" stroke-width="1.2"/>
+
+  <!-- Teacher → Teacher Functions -->
+  <line x1="80" y1="395" x2="270" y2="440" stroke="#555" stroke-width="1.2"/>
+  <line x1="80" y1="395" x2="510" y2="440" stroke="#555" stroke-width="1.2"/>
+  <line x1="80" y1="400" x2="270" y2="500" stroke="#555" stroke-width="1.2"/>
+  <line x1="80" y1="400" x2="510" y2="500" stroke="#555" stroke-width="1.2"/>
+
+  <!-- CR → Login -->
+  <line x1="80" y1="580" x2="710" y2="145" stroke="#555" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <!-- CR → Approve -->
+  <line x1="80" y1="590" x2="300" y2="590" stroke="#555" stroke-width="1.2"/>
+
+  <!-- Admin → Auth -->
+  <line x1="1120" y1="225" x2="890" y2="140" stroke="#555" stroke-width="1.2"/>
+  <!-- Admin → Admin Functions -->
+  <line x1="1120" y1="235" x2="940" y2="290" stroke="#555" stroke-width="1.2"/>
+  <line x1="1120" y1="240" x2="940" y2="350" stroke="#555" stroke-width="1.2"/>
+  <line x1="1120" y1="245" x2="940" y2="410" stroke="#555" stroke-width="1.2"/>
+  <line x1="1120" y1="250" x2="940" y2="470" stroke="#555" stroke-width="1.2"/>
+  <line x1="1120" y1="255" x2="940" y2="530" stroke="#555" stroke-width="1.2"/>
+
+  <!-- ESP32 → Device Functions -->
+  <line x1="1120" y1="565" x2="720" y2="680" stroke="#555" stroke-width="1.2"/>
+  <line x1="1120" y1="570" x2="720" y2="740" stroke="#555" stroke-width="1.2"/>
+
+  <!-- ==================== RELATIONSHIPS ==================== -->
+
+  <!-- Scan RFID --include--> Auto-mark -->
+  <line x1="720" y1="680" x2="770" y2="710" stroke="#3366cc" stroke-width="1.3" stroke-dasharray="6,3"/>
+  <text x="730" y="688" font-size="9" fill="#3366cc">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- Scan Fingerprint --include--> Auto-mark -->
+  <line x1="720" y1="740" x2="770" y2="714" stroke="#3366cc" stroke-width="1.3" stroke-dasharray="6,3"/>
+  <text x="730" y="735" font-size="9" fill="#3366cc">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- Request Routine Change --extend--> Approve -->
+  <line x1="560" y1="520" x2="470" y2="572" stroke="#cc3333" stroke-width="1.3" stroke-dasharray="6,3"/>
+  <text x="480" y="545" font-size="9" fill="#cc3333">&lt;&lt;extend&gt;&gt;</text>
+
+  <!-- Sign Up --include--> Verify Email -->
+  <line x1="490" y1="140" x2="510" y2="140" stroke="#3366cc" stroke-width="1.3" stroke-dasharray="6,3"/>
+  <text x="470" y="128" font-size="9" fill="#3366cc">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- Legend -->
+  <rect x="240" y="770" width="720" height="26" rx="4" fill="#f5f5f5" stroke="#ccc" stroke-width="1"/>
+  <line x1="260" y1="783" x2="300" y2="783" stroke="#555" stroke-width="1.2"/>
+  <text x="308" y="787" font-size="10" fill="#555">Association</text>
+  <line x1="400" y1="783" x2="440" y2="783" stroke="#3366cc" stroke-width="1.3" stroke-dasharray="6,3"/>
+  <text x="448" y="787" font-size="10" fill="#3366cc">&lt;&lt;include&gt;&gt;</text>
+  <line x1="550" y1="783" x2="590" y2="783" stroke="#cc3333" stroke-width="1.3" stroke-dasharray="6,3"/>
+  <text x="598" y="787" font-size="10" fill="#cc3333">&lt;&lt;extend&gt;&gt;</text>
+  <ellipse cx="730" cy="783" rx="30" ry="10" fill="#e8f0fe" stroke="#3366cc" stroke-width="1"/>
+  <text x="770" y="787" font-size="10" fill="#555">Use Case</text>
+  <line x1="830" y1="775" x2="830" y2="791" stroke="#333" stroke-width="1.5"/>
+  <circle cx="830" cy="773" r="4" fill="none" stroke="#333" stroke-width="1.2"/>
+  <text x="842" y="787" font-size="10" fill="#555">Actor</text>
+
+</svg>
+</body>
+</html>

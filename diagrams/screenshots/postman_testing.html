@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Postman API Testing - Collection Overview</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #1e1e1e; color: #d4d4d4; display: flex; height: 100vh; }
+
+  .sidebar {
+    width: 300px; background: #252526; border-right: 1px solid #444; overflow-y: auto;
+  }
+  .sidebar-header {
+    padding: 12px 16px; font-size: 14px; font-weight: bold; color: #ff6c37;
+    border-bottom: 1px solid #333; display: flex; align-items: center; gap: 8px;
+  }
+  .collection-name { font-size: 13px; color: #ccc; padding: 10px 16px; border-bottom: 1px solid #333; }
+
+  .folder {
+    padding: 0;
+  }
+  .folder-name {
+    padding: 8px 16px; font-size: 12px; color: #e0e0e0; font-weight: 600;
+    background: #2a2a2a; border-bottom: 1px solid #333; cursor: pointer;
+  }
+  .folder-name::before { content: "📁 "; }
+  .endpoint {
+    padding: 6px 16px 6px 32px; font-size: 11.5px; display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid #2a2a2a; cursor: pointer;
+  }
+  .endpoint:hover { background: #333; }
+  .endpoint.active { background: #37373d; border-left: 3px solid #ff6c37; }
+  .badge {
+    font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 3px;
+    min-width: 36px; text-align: center;
+  }
+  .badge.get { background: #61affe22; color: #61affe; }
+  .badge.post { background: #fca13022; color: #fca130; }
+  .badge.put { background: #50e3c222; color: #50e3c2; }
+  .badge.delete { background: #f9373722; color: #f93737; }
+  .ep-name { color: #bbb; }
+  .ep-name.active-text { color: #fff; }
+
+  .main { flex: 1; display: flex; flex-direction: column; }
+
+  .pm-topbar {
+    background: #2c2c2c; padding: 8px 16px; display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid #444;
+  }
+  .pm-logo { color: #ff6c37; font-weight: bold; font-size: 16px; }
+
+  .tabs-row {
+    background: #2c2c2c; padding: 0; display: flex; border-bottom: 1px solid #444;
+  }
+  .tab {
+    padding: 8px 16px; font-size: 12px; color: #aaa; border-bottom: 2px solid transparent;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .tab.active { color: #fff; border-bottom: 2px solid #ff6c37; }
+  .tab .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .tab .dot.green { background: #49cc90; }
+
+  .request-bar {
+    background: #2c2c2c; padding: 10px 16px; display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid #444;
+  }
+  .method-badge {
+    background: #fca130; color: #1e1e1e; font-weight: bold; font-size: 12px;
+    padding: 4px 10px; border-radius: 4px;
+  }
+  .url-input {
+    flex: 1; background: #1e1e1e; border: 1px solid #555; color: #d4d4d4;
+    padding: 6px 12px; border-radius: 4px; font-size: 13px; font-family: 'Consolas', monospace;
+  }
+  .send-btn {
+    background: #ff6c37; color: #fff; border: none; padding: 6px 20px;
+    border-radius: 4px; font-weight: bold; font-size: 13px;
+  }
+
+  .sub-tabs {
+    background: #252525; padding: 0 16px; display: flex; gap: 0;
+    border-bottom: 1px solid #333;
+  }
+  .sub-tab {
+    padding: 6px 14px; font-size: 11px; color: #888;
+    border-bottom: 2px solid transparent;
+  }
+  .sub-tab.active { color: #ddd; border-bottom: 2px solid #ff6c37; }
+
+  .response-header {
+    background: #252525; padding: 6px 16px; font-size: 11px; color: #888;
+    border-bottom: 1px solid #333; display: flex; justify-content: space-between;
+  }
+  .status-green { color: #49cc90; font-weight: bold; }
+  .time-info { color: #aaa; }
+
+  .code-area {
+    flex: 1; overflow: auto; padding: 12px 16px; background: #1e1e1e;
+    font-family: 'Consolas', 'Courier New', monospace; font-size: 13px; line-height: 1.5;
+  }
+  .json-key { color: #9cdcfe; }
+  .json-string { color: #ce9178; }
+  .json-number { color: #b5cea8; }
+  .json-bool { color: #569cd6; }
+  .json-null { color: #569cd6; }
+  .json-brace { color: #ffd700; }
+
+  .status-bar {
+    background: #007acc; color: #fff; padding: 3px 16px; font-size: 11px;
+    display: flex; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <div class="sidebar-header">⚡ Postman</div>
+  <div class="collection-name">📂 Attendance System API Collection</div>
+
+  <div class="folder">
+    <div class="folder-name">Auth</div>
+    <div class="endpoint">
+      <span class="badge post">POST</span>
+      <span class="ep-name">/api/signup</span>
+    </div>
+    <div class="endpoint">
+      <span class="badge post">POST</span>
+      <span class="ep-name">/api/verify-email</span>
+    </div>
+    <div class="endpoint active">
+      <span class="badge post">POST</span>
+      <span class="ep-name active-text">/api/login</span>
+    </div>
+    <div class="endpoint">
+      <span class="badge post">POST</span>
+      <span class="ep-name">/api/resend-otp</span>
+    </div>
+  </div>
+
+  <div class="folder">
+    <div class="folder-name">Profile</div>
+    <div class="endpoint">
+      <span class="badge get">GET</span>
+      <span class="ep-name">/v1/api/me</span>
+    </div>
+    <div class="endpoint">
+      <span class="badge post">POST</span>
+      <span class="ep-name">/v1/api/student_reg</span>
+    </div>
+    <div class="endpoint">
+      <span class="badge post">POST</span>
+      <span class="ep-name">/v1/api/teacher_reg</span>
+    </div>
+  </div>
+
+  <div class="folder">
+    <div class="folder-name">Student</div>
+    <div class="endpoint">
+      <span class="badge get">GET</span>
+      <span class="ep-name">/v1/api/student/dashboard</span>
+    </div>
+    <div class="endpoint">
+      <span class="badge get">GET</span>
+      <span class="ep-name">/v1/api/student/attendance/records</span>
+    </div>
+  </div>
+
+  <div class="folder">
+    <div class="folder-name">Teacher</div>
+    <div class="endpoint">
+      <span class="badge get">GET</span>
+      <span class="ep-name">/v1/api/teacher/dashboard</span>
+    </div>
+    <div class="endpoint">
+      <span class="badge post">POST</span>
+      <span class="ep-name">/v1/api/.../attendance/mark</span>
+    </div>
+  </div>
+
+  <div class="folder">
+    <div class="folder-name">Admin</div>
+    <div class="endpoint">
+      <span class="badge get">GET</span>
+      <span class="ep-name">/v1/api/admin/overview</span>
+    </div>
+    <div class="endpoint">
+      <span class="badge post">POST</span>
+      <span class="ep-name">/v1/api/admin/subjects</span>
+    </div>
+    <div class="endpoint">
+      <span class="badge post">POST</span>
+      <span class="ep-name">/v1/api/admin/assign-subject</span>
+    </div>
+    <div class="endpoint">
+      <span class="badge post">POST</span>
+      <span class="ep-name">/v1/api/users/assign-role</span>
+    </div>
+  </div>
+
+  <div class="folder">
+    <div class="folder-name">Device (ESP32)</div>
+    <div class="endpoint">
+      <span class="badge post">POST</span>
+      <span class="ep-name">/api/attendance</span>
+    </div>
+    <div class="endpoint">
+      <span class="badge post">POST</span>
+      <span class="ep-name">/api/device/fingerprint-enroll</span>
+    </div>
+  </div>
+
+  <div class="folder">
+    <div class="folder-name">Routines</div>
+    <div class="endpoint">
+      <span class="badge get">GET</span>
+      <span class="ep-name">/v1/api/routines</span>
+    </div>
+    <div class="endpoint">
+      <span class="badge post">POST</span>
+      <span class="ep-name">/v1/api/routines</span>
+    </div>
+    <div class="endpoint">
+      <span class="badge post">POST</span>
+      <span class="ep-name">/v1/api/routines/slots</span>
+    </div>
+    <div class="endpoint">
+      <span class="badge put">PUT</span>
+      <span class="ep-name">/v1/api/routines/slots/:id</span>
+    </div>
+    <div class="endpoint">
+      <span class="badge delete">DEL</span>
+      <span class="ep-name">/v1/api/routines/:id</span>
+    </div>
+  </div>
+
+  <div class="folder">
+    <div class="folder-name">Hardware</div>
+    <div class="endpoint">
+      <span class="badge post">POST</span>
+      <span class="ep-name">/v1/api/hardware/rfid/assign</span>
+    </div>
+    <div class="endpoint">
+      <span class="badge get">GET</span>
+      <span class="ep-name">/v1/api/hardware/enrollment-status</span>
+    </div>
+  </div>
+</div>
+
+<!-- Main panel -->
+<div class="main">
+  <div class="pm-topbar">
+    <span style="color:#aaa; font-size: 13px;">Attendance System API Collection</span>
+  </div>
+
+  <div class="tabs-row">
+    <div class="tab active">
+      <span class="dot green"></span> POST /api/login
+    </div>
+  </div>
+
+  <div class="request-bar">
+    <span class="method-badge">POST</span>
+    <input class="url-input" value="{{base_url}}/api/login" readonly>
+    <button class="send-btn">Send</button>
+  </div>
+
+  <div class="sub-tabs">
+    <div class="sub-tab">Params</div>
+    <div class="sub-tab">Authorization</div>
+    <div class="sub-tab">Headers (2)</div>
+    <div class="sub-tab active">Body</div>
+    <div class="sub-tab">Pre-request Script</div>
+    <div class="sub-tab">Tests</div>
+  </div>
+
+  <div style="padding: 10px 16px; background: #1e1e1e; border-bottom: 1px solid #333; font-size: 12px; color: #888;">
+    <span style="color: #ff6c37; font-weight: bold;">● raw</span> &nbsp; JSON
+  </div>
+
+  <div style="padding: 8px 16px; background: #1e1e1e; border-bottom: 1px solid #444; font-family: Consolas, monospace; font-size: 13px;">
+    <span class="json-brace">{</span><br>
+    &nbsp;&nbsp;<span class="json-key">"email"</span>: <span class="json-string">"aarav.poudel@student.wrc.edu.np"</span>,<br>
+    &nbsp;&nbsp;<span class="json-key">"password"</span>: <span class="json-string">"SecurePass@123"</span><br>
+    <span class="json-brace">}</span>
+  </div>
+
+  <div class="response-header">
+    <span>Response</span>
+    <span>
+      Status: <span class="status-green">200 OK</span> &nbsp;&nbsp;
+      <span class="time-info">Time: 234 ms &nbsp;&nbsp; Size: 892 B</span>
+    </span>
+  </div>
+
+  <div class="sub-tabs">
+    <div class="sub-tab active">Body <span style="color:#49cc90">●</span></div>
+    <div class="sub-tab">Cookies</div>
+    <div class="sub-tab">Headers (12)</div>
+    <div class="sub-tab">Test Results (3/3)</div>
+  </div>
+
+  <div class="code-area">
+    <span class="json-brace">{</span><br>
+    &nbsp;&nbsp;<span class="json-key">"session_id"</span>: <span class="json-string">"550e8400-e29b-41d4-a716-446655440000"</span>,<br>
+    &nbsp;&nbsp;<span class="json-key">"access_token"</span>: <span class="json-string">"v4.local.eHl6MTIzNDU2Nzg5MGF..."</span>,<br>
+    &nbsp;&nbsp;<span class="json-key">"access_token_expires_at"</span>: <span class="json-string">"2026-05-18T07:45:00+05:45"</span>,<br>
+    &nbsp;&nbsp;<span class="json-key">"refresh_token"</span>: <span class="json-string">"v4.local.cmVmcmVzaF90b2tlbl9..."</span>,<br>
+    &nbsp;&nbsp;<span class="json-key">"refresh_token_expires_at"</span>: <span class="json-string">"2026-05-25T07:30:00+05:45"</span>,<br>
+    &nbsp;&nbsp;<span class="json-key">"user"</span>: <span class="json-brace">{</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="json-key">"id"</span>: <span class="json-string">"e2a5f7d4-6b8c-4e9a-d045-9b0a1f6e5d36"</span>,<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="json-key">"email"</span>: <span class="json-string">"aarav.poudel@student.wrc.edu.np"</span>,<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="json-key">"role"</span>: <span class="json-string">"cr"</span>,<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="json-key">"is_email_verified"</span>: <span class="json-bool">true</span>,<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="json-key">"is_profile_completed"</span>: <span class="json-bool">true</span>,<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="json-key">"is_active"</span>: <span class="json-bool">true</span>,<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="json-key">"last_login"</span>: <span class="json-string">"2026-05-17T06:58:21+05:45"</span>,<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="json-key">"created_at"</span>: <span class="json-string">"2026-02-10T11:00:00+05:45"</span><br>
+    &nbsp;&nbsp;<span class="json-brace">}</span>,<br>
+    &nbsp;&nbsp;<span class="json-key">"is_email_verified"</span>: <span class="json-bool">true</span>,<br>
+    &nbsp;&nbsp;<span class="json-key">"is_profile_completed"</span>: <span class="json-bool">true</span>,<br>
+    &nbsp;&nbsp;<span class="json-key">"role"</span>: <span class="json-string">"cr"</span><br>
+    <span class="json-brace">}</span>
+  </div>
+
+  <div class="status-bar">
+    <span>Collection: Attendance System API &nbsp;|&nbsp; Environment: Production</span>
+    <span>base_url = https://attendance-backend-production-cf00.up.railway.app</span>
+  </div>
+</div>
+
+</body>
+</html>

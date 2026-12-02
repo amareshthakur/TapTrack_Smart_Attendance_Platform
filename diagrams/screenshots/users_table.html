@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Users Table - pgAdmin</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #2d2d2d; padding: 0; }
+
+  .pgadmin-header {
+    background: #1e1e1e; color: #ccc; padding: 6px 14px; font-size: 12px;
+    border-bottom: 1px solid #444; display: flex; align-items: center; gap: 10px;
+  }
+  .pgadmin-header .db-icon { color: #4fc3f7; font-weight: bold; }
+  .pgadmin-header .path { color: #aaa; }
+  .pgadmin-header .path span { color: #e0e0e0; }
+
+  .toolbar {
+    background: #333; padding: 4px 10px; display: flex; gap: 6px; border-bottom: 1px solid #444;
+  }
+  .toolbar button {
+    background: #444; border: 1px solid #555; color: #ccc; padding: 3px 10px;
+    font-size: 11px; border-radius: 3px; cursor: pointer;
+  }
+  .toolbar button:hover { background: #555; }
+  .toolbar .active { background: #4fc3f7; color: #000; border-color: #4fc3f7; }
+
+  .query-bar {
+    background: #1e1e1e; color: #9cdcfe; padding: 8px 14px; font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 13px; border-bottom: 1px solid #444;
+  }
+  .query-bar .keyword { color: #569cd6; }
+  .query-bar .table-name { color: #4ec9b0; }
+  .query-bar .limit { color: #b5cea8; }
+
+  .result-info {
+    background: #2a2a2a; color: #888; padding: 4px 14px; font-size: 11px;
+    border-bottom: 1px solid #383838;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  thead { background: #383838; position: sticky; top: 0; }
+  th {
+    color: #ccc; font-weight: 600; padding: 6px 10px; text-align: left;
+    border: 1px solid #4a4a4a; font-size: 11px; white-space: nowrap;
+  }
+  td {
+    padding: 5px 10px; border: 1px solid #3a3a3a; color: #d4d4d4;
+    font-family: 'Consolas', monospace; font-size: 11.5px; white-space: nowrap;
+  }
+  tr:nth-child(even) { background: #2a2a2a; }
+  tr:nth-child(odd) { background: #262626; }
+  tr:hover { background: #333; }
+  .null-val { color: #666; font-style: italic; }
+  .bool-true { color: #6a9955; }
+  .bool-false { color: #ce9178; }
+  .uuid-val { color: #9cdcfe; }
+  .role-val { color: #dcdcaa; }
+  .email-val { color: #ce9178; }
+  .date-val { color: #b5cea8; }
+  .row-num { color: #666; text-align: right; background: #1e1e1e !important; border-right: 2px solid #444 !important; }
+
+  .status-bar {
+    background: #007acc; color: #fff; padding: 3px 14px; font-size: 11px;
+    display: flex; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<div class="pgadmin-header">
+  <span class="db-icon">🐘</span>
+  <span class="path">PostgreSQL 16 › <span>attendence</span> › Schemas › public › Tables › <span>users</span></span>
+</div>
+
+<div class="toolbar">
+  <button>◀</button>
+  <button>▶</button>
+  <button class="active">▶ Execute</button>
+  <button>💾 Save</button>
+  <button>📋 Copy</button>
+  <button>⬇ Export</button>
+</div>
+
+<div class="query-bar">
+  <span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">users</span> <span class="keyword">ORDER BY</span> created_at <span class="keyword">DESC LIMIT</span> <span class="limit">10</span>;
+</div>
+
+<div class="result-info">
+  Total rows: 10 of 47 &nbsp;|&nbsp; Query returned successfully in 23 msec &nbsp;|&nbsp; 10 rows affected
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:30px">#</th>
+      <th>id</th>
+      <th>email</th>
+      <th>role</th>
+      <th>is_email_verified</th>
+      <th>is_profile_completed</th>
+      <th>is_active</th>
+      <th>last_login</th>
+      <th>created_at</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="row-num">1</td>
+      <td class="uuid-val">a3f1e8c2-7b4d-4e9a-bc12-8d5f3a6e7c01</td>
+      <td class="email-val">admin@wrc.edu.np</td>
+      <td class="role-val">admin</td>
+      <td class="bool-true">true</td>
+      <td class="bool-true">true</td>
+      <td class="bool-true">true</td>
+      <td class="date-val">2026-05-17 09:12:34+05:45</td>
+      <td class="date-val">2026-01-15 08:00:00+05:45</td>
+    </tr>
+    <tr>
+      <td class="row-num">2</td>
+      <td class="uuid-val">b7d2f4a1-3c8e-4b5f-a912-6e7d8c3b2a09</td>
+      <td class="email-val">hod.electronics@wrc.edu.np</td>
+      <td class="role-val">hod</td>
+      <td class="bool-true">true</td>
+      <td class="bool-true">true</td>
+      <td class="bool-true">true</td>
+      <td class="date-val">2026-05-17 08:45:12+05:45</td>
+      <td class="date-val">2026-01-20 10:30:00+05:45</td>
+    </tr>
+    <tr>
+      <td class="row-num">3</td>
+      <td class="uuid-val">c9e3d5b2-4f6a-4c7e-b823-7f8e9d4c3b18</td>
+      <td class="email-val">rajkumar.sharma@wrc.edu.np</td>
+      <td class="role-val">teacher</td>
+      <td class="bool-true">true</td>
+      <td class="bool-true">true</td>
+      <td class="bool-true">true</td>
+      <td class="date-val">2026-05-16 14:20:45+05:45</td>
+      <td class="date-val">2026-02-01 09:15:00+05:45</td>
+    </tr>
+    <tr>
+      <td class="row-num">4</td>
+      <td class="uuid-val">d1f4e6c3-5a7b-4d8f-c934-8a9f0e5d4c27</td>
+      <td class="email-val">sita.devi@wrc.edu.np</td>
+      <td class="role-val">teacher</td>
+      <td class="bool-true">true</td>
+      <td class="bool-true">true</td>
+      <td class="bool-true">true</td>
+      <td class="date-val">2026-05-17 07:50:33+05:45</td>
+      <td class="date-val">2026-02-01 09:30:00+05:45</td>
+    </tr>
+    <tr>
+      <td class="row-num">5</td>
+      <td class="uuid-val">e2a5f7d4-6b8c-4e9a-d045-9b0a1f6e5d36</td>
+      <td class="email-val">aarav.poudel@student.wrc.edu.np</td>
+      <td class="role-val">cr</td>
+      <td class="bool-true">true</td>
+      <td class="bool-true">true</td>
+      <td class="bool-true">true</td>
+      <td class="date-val">2026-05-17 06:58:21+05:45</td>
+      <td class="date-val">2026-02-10 11:00:00+05:45</td>
+    </tr>
+    <tr>
+      <td class="row-num">6</td>
+      <td class="uuid-val">f3b6a8e5-7c9d-4f0b-e156-0c1b2a7f6e45</td>
+      <td class="email-val">priya.thapa@student.wrc.edu.np</td>
+      <td class="role-val">student</td>
+      <td class="bool-true">true</td>
+      <td class="bool-true">true</td>
+      <td class="bool-true">true</td>
+      <td class="date-val">2026-05-16 11:35:18+05:45</td>
+      <td class="date-val">2026-02-10 11:15:00+05:45</td>
+    </tr>
+    <tr>
+      <td class="row-num">7</td>
+      <td class="uuid-val">a4c7b9f6-8d0e-4a1c-f267-1d2c3b8a7f54</td>
+      <td class="email-val">bikash.rai@student.wrc.edu.np</td>
+      <td class="role-val">student</td>
+      <td class="bool-true">true</td>
+      <td class="bool-true">true</td>
+      <td class="bool-true">true</td>
+      <td class="date-val">2026-05-17 07:02:44+05:45</td>
+      <td class="date-val">2026-02-10 11:30:00+05:45</td>
+    </tr>
+    <tr>
+      <td class="row-num">8</td>
+      <td class="uuid-val">b5d8c0a7-9e1f-4b2d-a378-2e3d4c9b8a63</td>
+      <td class="email-val">anisha.gurung@student.wrc.edu.np</td>
+      <td class="role-val">student</td>
+      <td class="bool-true">true</td>
+      <td class="bool-false">false</td>
+      <td class="bool-true">true</td>
+      <td class="date-val">2026-05-15 09:10:05+05:45</td>
+      <td class="date-val">2026-02-12 08:45:00+05:45</td>
+    </tr>
+    <tr>
+      <td class="row-num">9</td>
+      <td class="uuid-val">c6e9d1b8-0f2a-4c3e-b489-3f4e5d0c9b72</td>
+      <td class="email-val">suresh.kc@student.wrc.edu.np</td>
+      <td class="role-val">student</td>
+      <td class="bool-true">true</td>
+      <td class="bool-true">true</td>
+      <td class="bool-true">true</td>
+      <td class="date-val">2026-05-17 06:55:38+05:45</td>
+      <td class="date-val">2026-02-12 09:00:00+05:45</td>
+    </tr>
+    <tr>
+      <td class="row-num">10</td>
+      <td class="uuid-val">d7f0e2c9-1a3b-4d4f-c590-4a5f6e1d0c81</td>
+      <td class="email-val">manisha.bk@student.wrc.edu.np</td>
+      <td class="role-val">student</td>
+      <td class="bool-false">false</td>
+      <td class="bool-false">false</td>
+      <td class="bool-true">true</td>
+      <td class="null-val">[null]</td>
+      <td class="date-val">2026-05-16 15:20:00+05:45</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="status-bar">
+  <span>Rows: 10 of 47</span>
+  <span>PostgreSQL 16.2 — attendence database</span>
+  <span>Connected</span>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS routine_slots;
+DROP TABLE IF EXISTS routines;
+DROP TABLE IF EXISTS classrooms;

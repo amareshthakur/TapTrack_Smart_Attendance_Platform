@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login API Response - Postman</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #1e1e1e; color: #d4d4d4; }
+
+  .pm-header {
+    background: #2c2c2c; padding: 8px 16px; display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid #444;
+  }
+  .pm-logo { color: #ff6c37; font-weight: bold; font-size: 16px; }
+  .pm-tab {
+    background: #1e1e1e; color: #aaa; padding: 6px 14px; border-radius: 6px 6px 0 0;
+    font-size: 12px; border: 1px solid #444; border-bottom: none;
+  }
+  .pm-tab.active { color: #fff; border-bottom: 2px solid #ff6c37; }
+
+  .request-bar {
+    background: #2c2c2c; padding: 10px 16px; display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid #444;
+  }
+  .method-badge {
+    background: #49cc90; color: #1e1e1e; font-weight: bold; font-size: 12px;
+    padding: 4px 10px; border-radius: 4px;
+  }
+  .method-badge.post { background: #fca130; }
+  .url-input {
+    flex: 1; background: #1e1e1e; border: 1px solid #555; color: #d4d4d4;
+    padding: 6px 12px; border-radius: 4px; font-size: 13px; font-family: 'Consolas', monospace;
+  }
+  .send-btn {
+    background: #ff6c37; color: #fff; border: none; padding: 6px 20px;
+    border-radius: 4px; font-weight: bold; font-size: 13px; cursor: pointer;
+  }
+
+  .tabs-bar {
+    background: #2c2c2c; padding: 0 16px; display: flex; gap: 0;
+    border-bottom: 1px solid #444;
+  }
+  .tab-item {
+    padding: 8px 16px; font-size: 12px; color: #aaa; cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+  .tab-item.active { color: #fff; border-bottom: 2px solid #ff6c37; }
+
+  .section-label {
+    background: #252525; padding: 6px 16px; font-size: 11px; color: #888;
+    border-bottom: 1px solid #333; display: flex; justify-content: space-between;
+  }
+  .section-label .status { color: #49cc90; font-weight: bold; }
+  .section-label .time { color: #aaa; }
+
+  .body-section {
+    padding: 0;
+  }
+
+  .line-numbers {
+    display: inline-block; width: 40px; text-align: right; padding-right: 12px;
+    color: #555; user-select: none; border-right: 1px solid #333;
+  }
+
+  pre {
+    background: #1e1e1e; padding: 12px 16px; font-size: 13px; line-height: 1.6;
+    font-family: 'Consolas', 'Courier New', monospace; overflow-x: auto;
+  }
+  .json-key { color: #9cdcfe; }
+  .json-string { color: #ce9178; }
+  .json-number { color: #b5cea8; }
+  .json-bool { color: #569cd6; }
+  .json-null { color: #569cd6; }
+  .json-brace { color: #ffd700; }
+  .json-bracket { color: #da70d6; }
+
+  .req-body-header {
+    background: #252525; padding: 8px 16px; font-size: 12px; color: #aaa;
+    border-bottom: 1px solid #333; border-top: 1px solid #333;
+  }
+  .req-body-header span { color: #ff6c37; font-weight: bold; }
+
+  .status-bar {
+    background: #2c2c2c; padding: 4px 16px; font-size: 11px; color: #888;
+    border-top: 1px solid #444; display: flex; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<div class="pm-header">
+  <span class="pm-logo">⚡ Postman</span>
+  <div class="pm-tab active">POST Login API</div>
+  <div class="pm-tab">POST Attendance</div>
+</div>
+
+<div class="request-bar">
+  <span class="method-badge post">POST</span>
+  <input class="url-input" value="https://attendance-backend-production-cf00.up.railway.app/api/login" readonly>
+  <button class="send-btn">Send</button>
+</div>
+
+<div class="tabs-bar">
+  <div class="tab-item">Params</div>
+  <div class="tab-item">Authorization</div>
+  <div class="tab-item">Headers</div>
+  <div class="tab-item active">Body</div>
+</div>
+
+<div class="req-body-header">
+  <span>● raw</span> &nbsp; JSON &nbsp;&nbsp;&nbsp; Request Body:
+</div>
+
+<pre><span class="json-brace">{</span>
+  <span class="json-key">"email"</span>: <span class="json-string">"aarav.poudel@student.wrc.edu.np"</span>,
+  <span class="json-key">"password"</span>: <span class="json-string">"SecurePass@123"</span>
+<span class="json-brace">}</span></pre>
+
+<div class="section-label">
+  <span>Response</span>
+  <span>
+    Status: <span class="status">200 OK</span> &nbsp;&nbsp;
+    <span class="time">Time: 234 ms &nbsp;&nbsp; Size: 892 B</span>
+  </span>
+</div>
+
+<div class="tabs-bar">
+  <div class="tab-item active">Body</div>
+  <div class="tab-item">Cookies</div>
+  <div class="tab-item">Headers (12)</div>
+  <div class="tab-item">Test Results</div>
+</div>
+
+<pre><span class="json-brace">{</span>
+  <span class="json-key">"session_id"</span>: <span class="json-string">"550e8400-e29b-41d4-a716-446655440000"</span>,
+  <span class="json-key">"access_token"</span>: <span class="json-string">"v4.local.eHl6MTIzNDU2Nzg5MGF..."</span>,
+  <span class="json-key">"access_token_expires_at"</span>: <span class="json-string">"2026-05-18T07:45:00+05:45"</span>,
+  <span class="json-key">"refresh_token"</span>: <span class="json-string">"v4.local.cmVmcmVzaF90b2tlbl9..."</span>,
+  <span class="json-key">"refresh_token_expires_at"</span>: <span class="json-string">"2026-05-25T07:30:00+05:45"</span>,
+  <span class="json-key">"user"</span>: <span class="json-brace">{</span>
+    <span class="json-key">"id"</span>: <span class="json-string">"e2a5f7d4-6b8c-4e9a-d045-9b0a1f6e5d36"</span>,
+    <span class="json-key">"email"</span>: <span class="json-string">"aarav.poudel@student.wrc.edu.np"</span>,
+    <span class="json-key">"role"</span>: <span class="json-string">"cr"</span>,
+    <span class="json-key">"is_email_verified"</span>: <span class="json-bool">true</span>,
+    <span class="json-key">"is_profile_completed"</span>: <span class="json-bool">true</span>,
+    <span class="json-key">"is_active"</span>: <span class="json-bool">true</span>,
+    <span class="json-key">"last_login"</span>: <span class="json-string">"2026-05-17T06:58:21+05:45"</span>,
+    <span class="json-key">"created_at"</span>: <span class="json-string">"2026-02-10T11:00:00+05:45"</span>
+  <span class="json-brace">}</span>,
+  <span class="json-key">"is_email_verified"</span>: <span class="json-bool">true</span>,
+  <span class="json-key">"is_profile_completed"</span>: <span class="json-bool">true</span>,
+  <span class="json-key">"role"</span>: <span class="json-string">"cr"</span>
+<span class="json-brace">}</span></pre>
+
+<div class="status-bar">
+  <span>POST /api/login</span>
+  <span>Response Time: 234ms</span>
+</div>
+
+</body>
+</html>

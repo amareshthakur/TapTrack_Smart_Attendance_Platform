@@ -1,0 +1,24 @@
+"use client";
+import SubjectManager from "@/components/dashboard/SubjectManager";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+
+const SubjectsPage = () => {
+    return (
+        <div>
+            <div className="bg-white border-b border-gray-100 px-4 sm:px-6 lg:px-8 py-3 shadow-sm">
+                <div className="flex items-center gap-4">
+                    <Link href="/dashboard/admin" className="inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-blue-600 transition-colors">
+                        <ArrowLeft size={16} />
+                        Dashboard
+                    </Link>
+                    <span className="text-gray-300">/</span>
+                    <span className="text-sm font-semibold text-gray-800">Manage Subjects</span>
+                </div>
+            </div>
+            <SubjectManager />
+        </div>
+    );
+};
+
+export default SubjectsPage;

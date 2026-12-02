@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:attendance-backend-0nqp.onrender.com)",
+      "Bash(go run *)",
+      "Bash(go build *)"
+    ]
+  }
+}

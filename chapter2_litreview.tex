@@ -1,0 +1,213 @@
+%------------------------------------------------------------------
+% CHAPTER 2 — LITERATURE REVIEW  (compact version, ~3–4 pages)
+% TapTrack: A Smart Tracking System
+% IEEE citation style  |  \bibliographystyle{IEEEtran}
+%------------------------------------------------------------------
+
+\chapter{LITERATURE REVIEW}
+
+Radio Frequency Identification (RFID) technology forms the foundation of many
+automated attendance systems due to its ability to wirelessly identify objects
+without line-of-sight contact~\cite{want2006rfid, shukla2019rfid}. An RFID system
+consists of three components: tags storing unique identifiers, readers that
+interrogate tags via radio signals, and backend software that processes and stores
+attendance records~\cite{alnaima2020rfid}. The contactless, high-speed nature of
+RFID makes it well-suited to busy educational environments~\cite{bhingarde2021sms}.
+
+%------------------------------------------------------------------
+\section{Related Work}
+%------------------------------------------------------------------
+
+A significant body of research addresses automated attendance management using
+RFID, biometrics, IoT, and cloud technologies.
+
+Early systems relied on RFID alone. Shukla et al.~\cite{shukla2019rfid} replaced
+manual roll-calls with Arduino-based RFID scanning and database logging,
+demonstrating reduced administrative overhead. Al-Naima et al.~\cite{alnaima2020rfid}
+added a real-time web monitoring interface. Bhingarde et al.~\cite{bhingarde2021sms}
+further extended the model with automated SMS notifications to guardians. All
+three systems remained vulnerable to proxy attendance because any student could
+present another's card without detection.
+
+To address proxy attendance, researchers integrated biometric authentication.
+Baskaran~\cite{baskaran2021rfid} combined RFID with optical fingerprint
+recognition, demonstrating reduced attendance fraud, though data remained on a
+local server with no schedule-based validation. Alnajjar et al.~\cite{alnajjar2022biometric}
+proposed dual-factor RFID and fingerprint authentication with GSM notifications,
+virtually eliminating card-sharing but still accepting attendance at any time
+regardless of whether a class was scheduled.
+
+Subsequent work moved toward multimodal and IoT-connected architectures.
+Oloniyo et al.~\cite{oloniyo2021multimodal} combined RFID, fingerprint, face
+recognition, and GSM notification into a layered pipeline, significantly
+increasing fraud resistance at the cost of higher hardware complexity. K.~\cite{facerf2022}
+proposed the Face~RF system using RFID with server-based facial liveness
+detection, though its reliance on classroom cameras and high-bandwidth connectivity
+limited practical deployment. Dhanush et al.~\cite{dhanush2021iot} used NodeMCU
+to transmit RFID attendance over WiFi to a cloud database, enabling remote
+monitoring while retaining single-factor authentication.
+
+Cloud-integrated systems achieved the highest scalability. Varun Goud et al.~\cite{varungoud2022cloud}
+combined RFID, facial recognition, Firebase, and AWS to deliver a globally
+accessible attendance platform. However, real-time cloud facial recognition
+introduced latency and cost. Srividhyasaradha et al.~\cite{srividhya2020pir}
+used PIR motion sensors alongside RFID to confirm physical classroom presence
+before recording attendance, adding a spatial check absent in prior work but
+not eliminating card-sharing.
+
+Table~\ref{tab:lit_comparison} summarises the key capabilities of reviewed
+systems against the proposed TapTrack system.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparative Analysis of Existing Automated Attendance Systems}
+\label{tab:lit_comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{System} &
+\textbf{Dual-Factor} &
+\textbf{IoT /} &
+\textbf{Schedule} &
+\textbf{Hierarchical} &
+\textbf{Academic} &
+\textbf{Cloud} \\
+& \textbf{Auth} & \textbf{Real-Time} & \textbf{Validation} &
+\textbf{RBAC} & \textbf{Mgmt.} & \textbf{Deployed} \\
+\hline
+Shukla et al.~\cite{shukla2019rfid}             & No  & No      & No  & No      & No  & No  \\
+Al-Naima et al.~\cite{alnaima2020rfid}           & No  & Partial & No  & No      & No  & No  \\
+Bhingarde et al.~\cite{bhingarde2021sms}         & No  & Partial & No  & No      & No  & No  \\
+Baskaran~\cite{baskaran2021rfid}                 & Yes & No      & No  & No      & No  & No  \\
+Alnajjar et al.~\cite{alnajjar2022biometric}     & Yes & Partial & No  & No      & No  & No  \\
+Oloniyo et al.~\cite{oloniyo2021multimodal}      & Yes & Partial & No  & No      & No  & No  \\
+Face RF~\cite{facerf2022}                        & Yes & Yes     & No  & No      & No  & Partial \\
+Dhanush et al.~\cite{dhanush2021iot}             & No  & Yes     & No  & No      & No  & Partial \\
+Varun Goud et al.~\cite{varungoud2022cloud}      & Yes & Yes     & No  & Partial & No  & Yes \\
+Srividhyasaradha et al.~\cite{srividhya2020pir} & No  & No      & No  & No      & No  & No  \\
+\hline
+\textbf{TapTrack (Proposed)}  & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} \\
+\hline
+\end{tabular}%
+}
+\end{table}
+
+Despite notable progress, five gaps persist across the reviewed
+literature: (i)~proxy attendance in single-factor RFID systems~\cite{shukla2019rfid,
+alnaima2020rfid, dhanush2021iot}; (ii)~absence of schedule-based attendance
+validation in all reviewed systems~\cite{baskaran2021rfid, alnajjar2022biometric,
+oloniyo2021multimodal}; (iii)~lack of granular hierarchical role-based access
+control covering all institutional stakeholders; (iv)~attendance treated in
+isolation rather than integrated with routine management and academic
+administration; and (v)~reliance on local servers or single-cloud deployments
+without modern CI/CD-backed infrastructure~\cite{varungoud2022cloud}. TapTrack
+is designed to address all five gaps simultaneously.
+
+%------------------------------------------------------------------
+\section{Related Theory}
+%------------------------------------------------------------------
+
+\subsection{Automated Attendance System}
+
+An automated attendance system electronically records and manages individual
+presence with minimal manual intervention~\cite{shukla2019rfid}. Modern
+implementations combine hardware identification (RFID, biometrics), a wireless
+communication channel, a backend processing server, and a role-differentiated
+user interface. Key evaluation criteria include authentication accuracy,
+resistance to proxy attendance, real-time data availability, and integration
+with academic management workflows~\cite{alnaima2020rfid, oloniyo2021multimodal}.
+
+\subsection{Radio Frequency Identification}
+
+RFID uses electromagnetic fields to wirelessly identify objects via tags
+(transponders), readers (interrogators), and a backend processing
+system~\cite{want2006rfid}. For educational attendance, HF RFID at 13.56~MHz
+under ISO~14443A is standard due to its balance of read range ($\leq$1~m),
+data security, and low cost~\cite{alnaima2020rfid}. The MFRC522 module used in
+TapTrack communicates via SPI with the ESP32 and reads ISO~14443A cards at up
+to 5~cm, providing reliable tap-based identification while preventing accidental
+reads.
+
+\subsection{Fingerprint Recognition System}
+
+Fingerprint recognition identifies individuals through unique ridge patterns
+and minutiae features (endings and bifurcations), combining high uniqueness,
+permanence, and cost-effectiveness~\cite{baskaran2021rfid, alnajjar2022biometric}.
+The recognition pipeline consists of image acquisition, feature extraction,
+template storage, and matching. The R503 capacitive module used in TapTrack
+integrates on-module DSP processing for autonomous 1:N matching within
+300--500~ms, eliminating significant computational load from the ESP32 host
+and enabling high-throughput classroom deployment.
+
+\subsection{Internet of Things}
+
+IoT connects physical devices over the internet, enabling real-time data exchange
+between hardware and remote servers~\cite{dhanush2021iot, oloniyo2021multimodal}.
+In attendance systems, IoT allows simultaneous multi-classroom reporting to a
+central platform accessible by all stakeholders from any device. Critical IoT
+design requirements include stable WiFi, device-level API authentication,
+NTP-based clock synchronisation for schedule validation, and firmware-level
+fault tolerance during connectivity loss---all implemented in the TapTrack
+ESP32 firmware.
+
+\subsection{Client-Server Architecture}
+
+Client-server architecture separates user-facing presentation (clients) from
+business logic and data persistence (servers), enabling independent scaling
+and development of each tier~\cite{fielding2000rest}. TapTrack implements a
+three-tier model: presentation tier (Next.js frontend and ESP32 hardware client),
+business logic tier (Go/Gin REST API), and data persistence tier (PostgreSQL
+database). This separation allows the database, backend, and frontend to be
+deployed and scaled independently on separate cloud infrastructure.
+
+\subsection{REST API Communication}
+
+Representational State Transfer, formalised by Fielding~\cite{fielding2000rest},
+defines stateless, resource-oriented HTTP communication using standard methods
+(GET, POST, PUT, DELETE) and JSON payloads. TapTrack organises its API into
+public endpoints (\texttt{/api}) for authentication and hardware attendance
+submission, authenticated endpoints (\texttt{/v1/api}) for dashboard access,
+and admin-restricted endpoints (\texttt{/v1/api/admin}). Per-endpoint rate
+limiting prevents abuse across all API domains.
+
+\subsection{Database Management System}
+
+PostgreSQL, an ACID-compliant open-source RDBMS, stores the system's data across
+four schema groups: academic structure, user and enrolment, routine and schedule,
+and attendance tables~\cite{postgresql2023}. Composite indexes on
+\texttt{student\_id}, \texttt{attendance\_datetime}, and \texttt{routine\_slot\_id}
+optimise the validation queries on every attendance submission. TapTrack uses
+\texttt{pgx/v5} for high-performance database access and \texttt{sqlc} for
+compile-time type-safe query generation, avoiding ORM overhead.
+
+\subsection{Role-Based Access Control (RBAC)}
+
+RBAC assigns permissions to roles rather than individual users; users are then
+assigned roles appropriate to their responsibilities~\cite{ferraiolo2001rbac}.
+Hierarchical RBAC, where senior roles inherit permissions of junior roles, is
+well-suited to educational institutions with clear authority
+structures~\cite{ferraiolo2001rbac}. TapTrack implements five authority levels
+(Admin~$>$~HOD/DHOD~$>$~Teacher~$>$~CR/VCR~$>$~Student) enforced by a
+\texttt{HierarchicalRoleMiddleware} component, which returns HTTP~403 for
+insufficient privilege across all 80+ API endpoints.
+
+\subsection{PASETO Authentication}
+
+PASETO (Platform-Agnostic Security Tokens) addresses known vulnerabilities in
+JWT---including algorithm-confusion attacks and the \texttt{"alg":~"none"}
+bypass---by removing algorithm agility: each version specifies exactly one
+algorithm~\cite{samuel2020paseto}. TapTrack uses PASETO~v4 local tokens
+(XChaCha20-Poly1305 authenticated encryption), which encrypt and authenticate
+the token payload, preventing both tampering and information disclosure during
+token transit between frontend and backend.
+
+\subsection{Routine-Based Attendance Validation}
+
+Routine-based validation accepts an attendance record only when a scheduled
+class session is actively running at the time of marking~\cite{baskaran2021rfid,
+alnajjar2022biometric}. A complete pipeline must confirm: student identity,
+active semester enrolment, a valid approved routine slot for the current
+day and time, attendance within the grace window, and absence of a duplicate
+record for the same session. TapTrack executes all five checks in a single
+atomic PostgreSQL transaction, recording attendance as \textit{present},
+\textit{late}, or rejecting it accordingly.
